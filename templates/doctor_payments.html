@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Payments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>Doctor Payments</h4>
+    {% if session.role == 'admin' %}
+    <a href="{{ url_for('doctor_payments.add_payment') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Record Payment</a>
+    {% endif %}
+</div>
+
+<!-- Monthly Summary Cards -->
+{% if monthly_summary %}
+<div class="row g-3 mb-4">
+    {% for m in monthly_summary %}
+    <div class="col-md-3">
+        <div class="card p-3 shadow-sm border-start border-4 {{ 'border-success' if m.paid_count == m.total_count else 'border-warning' }}">
+            <div class="fw-bold">{{ m.period or 'No Period' }}</div>
+            <div class="text-muted small">{{ m.paid_count }}/{{ m.total_count }} paid</div>
+            <div class="fs-5 fw-bold">${{ "%.2f"|format(m.total_amount) }}</div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- Payments Table -->
+<div class="table-responsive">
+<table class="table table-hover bg-white rounded shadow-sm">
+    <thead class="table-light">
+        <tr><th>Doctor</th><th>Type</th><th>Amount</th><th>Period</th><th>Status</th><th>Paid At</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+    {% for p in payments %}
+    <tr>
+        <td>{{ p.doctor_name }}</td>
+        <td><span class="badge {{ 'bg-primary' if p.payment_type == 'salary' else 'bg-info text-dark' }}">{{ p.payment_type|upper }}</span></td>
+        <td>${{ "%.2f"|format(p.amount) }}</td>
+        <td>{{ p.period or '-' }}</td>
+        <td>
+            {% if p.alert_status %}
+            <span class="badge {{ 'bg-success' if p.alert_status == 'paid' else 'bg-danger' if p.alert_status == 'overdue' else 'bg-warning text-dark' }}">
+                {{ p.alert_status|upper }}
+            </span>
+            {% else %}
+            <span class="badge bg-success">PAID</span>
+            {% endif %}
+        </td>
+        <td>{{ p.paid_at.strftime('%Y-%m-%d') if p.paid_at else '-' }}</td>
+        <td>{{ p.notes or '-' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-muted text-center">No payments recorded.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

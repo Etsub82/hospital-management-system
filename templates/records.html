@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Medical Records{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>Medical Records</h4>
+    <a href="{{ url_for('records.add_record') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Record</a>
+</div>
+<div class="table-responsive">
+<table class="table table-hover bg-white rounded shadow-sm">
+    <thead class="table-light">
+        <tr><th>Date</th><th>Patient</th><th>Doctor</th><th>Diagnosis</th><th>Treatment</th><th>Prescription</th></tr>
+    </thead>
+    <tbody>
+    {% for r in records %}
+    <tr>
+        <td>{{ r.visit_date }}</td>
+        <td>{{ r.patient_name }}</td>
+        <td>{{ r.doctor_name }}</td>
+        <td>{{ r.diagnosis }}</td>
+        <td>{{ r.treatment or '-' }}</td>
+        <td>{{ r.prescription or '-' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-muted text-center">No records found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% include '_pagination.html' %}
+{% endblock %}

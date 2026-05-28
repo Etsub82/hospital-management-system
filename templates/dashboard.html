@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard - MediSystem{% endblock %}
+{% block content %}
+<h4 class="mb-4">Dashboard
+{% if doctor_info %}
+<small class="text-muted fs-6 ms-2">— {{ doctor_info.full_name }} ({{ doctor_info.specialization }})</small>
+{% endif %}
+</h4>
+
+<div class="row g-3 mb-4">
+{% if role in ['admin', 'manager'] %}
+    <div class="col-6 col-md-3">
+        <div class="card stat-card bg-primary text-white p-3">
+            <div class="fs-2 fw-bold">{{ stats.doctors }}</div>
+            <div class="small">Doctors</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card bg-success text-white p-3">
+            <div class="fs-2 fw-bold">{{ stats.patients }}</div>
+            <div class="small">Patients</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card bg-warning text-white p-3">
+            <div class="fs-2 fw-bold">{{ stats.appointments_today }}</div>
+            <div class="small">Appointments Today</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-3">
+        <div class="card stat-card bg-info text-white p-3">
+            <div class="fs-2 fw-bold">{{ stats.records }}</div>
+            <div class="small">Medical Records</div>
+        </div>
+    </div>
+{% else %}
+    <div class="col-6 col-md-4">
+        <div class="card stat-card bg-primary text-white p-3">
+            <div class="fs-2 fw-bold">{{ stats.my_patients }}</div>
+            <div class="small">My Patients</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="card stat-card bg-warning text-white p-3">
+            <div class="fs-2 fw-bold">{{ stats.my_appointments_today }}</div>
+            <div class="small">My Appointments Today</div>
+        </div>
+    </div>
+    <div class="col-6 col-md-4">
+        <div class="card stat-card bg-info text-white p-3">
+            <div class="fs-2 fw-bold">{{ stats.my_records }}</div>
+            <div class="small">My Records</div>
+        </div>
+    </div>
+{% endif %}
+</div>
+
+<h5 class="mb-3">Upcoming Appointments</h5>
+{% if upcoming %}
+<div class="table-responsive">
+<table class="table table-hover bg-white rounded shadow-sm">
+    <thead class="table-light">
+        <tr><th>Date</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+    {% for a in upcoming %}
+    <tr>
+        <td>{{ a.appointment_date.strftime('%Y-%m-%d %H:%M') }}</td>
+        <td>{{ a.patient_name }}</td>
+        <td>{{ a.doctor_name }}</td>
+        <td>{{ a.reason or '-' }}</td>
+        <td><span class="badge bg-success">{{ a.status }}</span></td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<p class="text-muted">No upcoming appointments.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Schedule Appointment{% endblock %}
+{% block content %}
+<h4 class="mb-4">Schedule Appointment</h4>
+<div class="card p-4 shadow-sm" style="max-width:600px">
+<form method="POST">
+<div class="row g-3">
+<div class="col-md-6"><label class="form-label">Patient</label>
+<select name="patient_id" class="form-select" required>
+<option value="">Select patient</option>
+{% for p in patients %}
+<option value="{{ p.id }}" {{ 'selected' if p.id|string == preselected_patient else '' }}>
+{{ p.full_name }} {% if p.patient_number %}({{ p.patient_number }}){% endif %}
+</option>
+{% endfor %}
+</select></div>
+<div class="col-md-6"><label class="form-label">Doctor</label>
+<select name="doctor_id" class="form-select" required>
+{% for d in doctors %}
+<option value="{{ d.id }}">{{ d.full_name }}</option>
+{% endfor %}
+</select></div>
+<div class="col-md-6"><label class="form-label">Date and Time</label>
+<input name="appointment_date" type="datetime-local" class="form-control" required></div>
+<div class="col-md-6"><label class="form-label">Status</label>
+<select name="status" class="form-select">
+<option value="scheduled">Scheduled</option>
+<option value="completed">Completed</option>
+<option value="cancelled">Cancelled</option>
+</select></div>
+<div class="col-12"><label class="form-label">Reason</label><input name="reason" class="form-control"></div>
+<div class="col-12"><label class="form-label">Notes</label><textarea name="notes" class="form-control" rows="2"></textarea></div>
+<div class="col-12">
+<button type="submit" class="btn btn-primary">Schedule</button>
+<a href="{{ url_for('appointments.list_appointments') }}" class="btn btn-secondary ms-2">Cancel</a>
+</div>
+</div>
+</form>
+</div>
+{% endblock %}

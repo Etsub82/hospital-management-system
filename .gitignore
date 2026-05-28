@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+*.pyo
+.kiro/
+_gen.py
+_write_templates.py
+test_login.py
+_test.txt
+_test2.txt

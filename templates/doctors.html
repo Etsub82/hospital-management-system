@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Doctors{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h4>Doctors</h4>
+    {% if session.role == 'admin' %}
+    <a href="{{ url_for('doctors.add_doctor') }}" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Add Doctor</a>
+    {% endif %}
+</div>
+<div class="table-responsive">
+<table class="table table-hover bg-white rounded shadow-sm">
+    <thead class="table-light">
+        <tr><th>Name</th><th>Specialization</th><th>License</th><th>Phone</th><th>Status</th>{% if session.role == 'admin' %}<th>Actions</th>{% endif %}</tr>
+    </thead>
+    <tbody>
+    {% for d in doctors %}
+    <tr>
+        <td>{{ d.full_name }}</td>
+        <td>{{ d.specialization }}</td>
+        <td>{{ d.license_number }}</td>
+        <td>{{ d.phone or '-' }}</td>
+        <td><span class="badge {{ 'bg-success' if d.is_active else 'bg-secondary' }}">{{ 'Active' if d.is_active else 'Inactive' }}</span></td>
+        {% if session.role == 'admin' %}
+        <td>
+            <a href="{{ url_for('doctors.edit_doctor', doctor_id=d.id) }}" class="btn btn-sm btn-outline-primary me-1"><i class="bi bi-pencil"></i></a>
+            <form method="POST" action="{{ url_for('doctors.delete_doctor', doctor_id=d.id) }}" class="d-inline" onsubmit="return confirm('Delete this doctor?')">
+                <button class="btn btn-sm btn-danger"><i class="bi bi-trash"></i></button>
+            </form>
+        </td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% endblock %}

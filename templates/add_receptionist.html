@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Add Receptionist{% endblock %}
+{% block content %}
+<h4 class="mb-4">Add Receptionist</h4>
+<div class="card p-4 shadow-sm" style="max-width:500px">
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input name="email" type="email" class="form-control" required>
+    </div>
+    <p class="text-muted small">A temporary password will be generated and shown after submission.</p>
+    <button type="submit" class="btn btn-primary">Create Account</button>
+    <a href="{{ url_for('receptionist.list_receptionists') }}" class="btn btn-secondary ms-2">Cancel</a>
+</form>
+</div>
+{% endblock %}
